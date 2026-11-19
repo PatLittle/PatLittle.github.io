@@ -297,7 +297,7 @@
       const DEPT_ID = "3faaafb4-00e2-4303-947d-ac786b62559f";
       const PERFORMANCE_ID = "8736cd7e-9bf9-4a45-9eee-a6cb3c43c07e";
       const API = "https://open.canada.ca/data/en/api/3/action/datastore_search";
-      const LIMIT = 32000;
+      const PAGE_SIZE = 1000;
       const CLASSIFICATION_CHOICES = {
         service_type: {
           APIR: { en: "Agreements, Permissions, Inspections, Rulings", fr: "Accords, autorisations, inspections, décisions" },
@@ -756,9 +756,10 @@
           }
         });
       }
-      function fetchResource(id, filters) {
+      let ckanRequestId = 0;
+      function fetchResourcePage(id, filters, offset) {
         return new Promise((resolve, reject) => {
-          const callback = `ckanCallback_${id.replaceAll("-", "")}_${Date.now()}`;
+          const callback = `ckanCallback_${++ckanRequestId}`;
           const script = document.createElement("script");
           const timer = setTimeout(() => finish(new Error("CKAN request timed out")), 30000);
           function finish(error, records) {
@@ -769,11 +770,21 @@
             ? finish(null, data.result.records)
             : finish(new Error(data.error?.message || "CKAN request failed"));
           script.onerror = () => finish(new Error("CKAN data could not be downloaded"));
-          const params = new URLSearchParams({ resource_id: id, limit: String(LIMIT), callback });
+          const params = new URLSearchParams({
+            resource_id: id, limit: String(PAGE_SIZE), offset: String(offset), sort: "_id asc", callback
+          });
           if (filters) params.set("filters", JSON.stringify(filters));
           script.src = `${API}?${params}`;
           document.head.append(script);
         });
+      }
+      async function fetchResource(id, filters) {
+        const records = [];
+        while (true) {
+          const page = await fetchResourcePage(id, filters, records.length);
+          records.push(...page);
+          if (page.length < PAGE_SIZE) return records;
+        }
       }
       async function init() {
         try {
