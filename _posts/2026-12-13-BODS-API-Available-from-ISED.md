@@ -76,7 +76,11 @@ Something like 2.5G of grants and 500MB of BODS data - this wasn't an ideal good
 
 The Beneficial Ownership Data Standard has a whole ecosystem of existing tooling and comptable applications.
 
-[Data Review Tool](https://datareview.openownership.org/) ![alt text](image.png)
+- We can use the review tool to test the data conformance
+[Data Review Tool](https://datareview.openownership.org/)
+With a quick tweak the `expanded` bulk data export is validated structurally.
+
+- From there we can leverage the [BODS data visualiser](https://www.openownership.org/en/publications/beneficial-ownership-visualisation-system/bods-data-visualiser/) to 
 
 . Recommendation 24 requires countries to ensure, as a necessary prerequisite for the identification of beneficial
 ownership, that basic information on companies is obtained and recorded by the company registry
