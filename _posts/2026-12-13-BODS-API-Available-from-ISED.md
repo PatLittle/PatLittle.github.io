@@ -5,23 +5,25 @@
 
 
 <img width="500" height="547" alt="image" src="https://github.com/user-attachments/assets/1a87fae0-db60-449a-9006-d8d267e71c69" />
+
 -There is a significant release for the Corporation API, which provides endpoints for the `Individuals with significant control`, more commonly known as Beneficial Ownership internationally. 
 
 
 The API has options for a typical parameter API query, but also bulk data exports with 4 levels of granularity.  
 
-This bulk mode is a appreciated option for efficiently integrating BODS information as an enrichment to another large dataset without hammering the endpoint with 100,000s of API calls.
 > Dataset [String] :
 >  1. `summary`: Basic corporate information.
 >  1. `summary-history`: Basic corporate information including filings/history.
 >  1. `expanded`: Basic information plus current directors and individuals of significant control (ISC).  
 >  1. `expanded-history`: Expanded data including filings and historical directors/ISC.  
 
+This bulk mode is a appreciated option for efficiently integrating BODS information as an enrichment to another large dataset without hammering the endpoint with 100,000s of API calls.
+
 - The API requires registering for the ISED API Catalogue, then subscribe to the individual API, then create a api key for that service.
 - It's a simple fixed API key - easy   
 
 ## Use Case 1: Grants 
-<img width="1287" height="885" alt="image" src="https://github.com/user-attachments/assets/d8bc4d15-7b7b-4b60-a2b9-2c549418d8aa" />
+
 
 - The first thing I decided to try was looking the ownership behind corporations that received GC Grants. 
 
@@ -58,21 +60,22 @@ I opened a colab notebook and told the Clanker:
   >
   > * Then we will create 1 one html file webapp for gisthost, that has a Web UI to view each corporation mentioned and their grants they've received.
   
-  
-### After 2-3 interations we got the free Clanker built into Google Colab to build out a few features to explore the data
-
-<img width="1225" height="877" alt="image" src="https://github.com/user-attachments/assets/7fe0cbb9-d605-43ad-9f50-019417d1ff9b" />
+  <img width="1225" height="877" alt="image" src="https://github.com/user-attachments/assets/7fe0cbb9-d605-43ad-9f50-019417d1ff9b" />
 This uses the 550K out of 1.3M grants records that have a comprehendable usable value in the `recipient_business_number`. 
 
-*There are also a lot of records with BN values that are populated with nuisance data.*
-***Its an optional field.. better to leave it blank than store: 0 or 99999999, or xxxxxxxx, or worse 'not applicable' when it's in the registry - definintion of misinformation. 
+### After 2-3 interations we got the free Clanker built into Google Colab to build out a few features to explore the data
+
+<img width="1170" height="860" alt="image" src="https://github.com/user-attachments/assets/a5468f19-e212-4286-8190-c1e35d248400" />
+
+*There are also a lot of records with BN values that are populated with nuisance data.*   
+***Its an optional field..*** Better to leave it blank than store: 0 or 99999999, or xxxxxxxx, or worse 'not applicable' when it's in the registry - definintion of misinformation. 
 
 My challenge was pairing down the grants data to a few key fields and compressing it enough to have it embeddable in the html file, (I wanted this to be self contained and small enough for a single gist file.) 
 Something like 2.5G of grants and 500MB of BODS data - this wasn't an ideal good use case to have the data embedded in the markup.
 
 #### So Deliverable 1✅ - data is accessible 
 
-### But what about standards conforming?  
+## But what about standards conforming?  
 
 The Beneficial Ownership Data Standard has a whole ecosystem of existing tooling and comptable applications.
 
@@ -80,7 +83,39 @@ The Beneficial Ownership Data Standard has a whole ecosystem of existing tooling
 [Data Review Tool](https://datareview.openownership.org/)
 With a quick tweak the `expanded` bulk data export is validated structurally.
 
-- From there we can leverage the [BODS data visualiser](https://www.openownership.org/en/publications/beneficial-ownership-visualisation-system/bods-data-visualiser/) to 
+The data transform from the `expanded bulk format` to the BODs JSON is summarized to these mappings.
+<img width="2092" height="1050" alt="image" src="https://github.com/user-attachments/assets/aa6336d2-75f6-4e8d-bc57-3189a46b9e97" />
+
+
+- From there we can leverage the [BODS data visualiser](https://www.openownership.org/en/publications/beneficial-ownership-visualisation-system/bods-data-visualiser/) to render the BODS JSON into standardized representation with comprehensive design patterns to predictably depict a variety of semantically rich relations between entities.   
+
+<img width="635" height="635" alt="bods (8)" src="https://github.com/user-attachments/assets/725b0d93-904a-4f64-b16d-562dbb9a8a11" />
+
+### BOVS Based Data Explorer 
+
+For this data exploration we used GPT6.2 SOL to output the app as a one-shot.   
+This prompt was the input, with the previous work still loaded in the context.  
+> The example looks good, now let's create a new 1file webapp that gets all the data from
+> 
+> curl -X GET "https\://apigateway-passerelledapi.ised-isde.canada.ca/cc/api/v1/bulk/corporations/expanded/data" \\\
+> -H "accept: application/gzip" \\\
+> -H "user_key: exxxxxxxxxxxxxxx6f"
+>
+> - discard any corporations not created under the Canada Business Corporations Act (CBCA)
+>
+> then has a search where you can find a corporatation, or indiviudal with significant control. Then use the dedicated visualization library to display the relationship in the nice UI library.&#x20;
+>
+> The diagrams should be able to show in **both an Owner or** **Entity** **Focus.** That is, they either:
+>
+> - Focus on selected Entities (at the ends of Chains), then trace backwards all of their Interested Parties.
+> - Focus on selected Beneficial Owners (at the starts of Chains), and trace forwards all the Entities they are interested in.
+>
+> on a dedicated page, explain the data model starting from the API data and how it is transformed to BODS JSON 0.4&#x20;
+>
+> include the data embedded within the html, but stored in whatever format/compression/serialization is the best&#x20;
+>
+> it will be a 1 file gist using gisthost
+
 
 . Recommendation 24 requires countries to ensure, as a necessary prerequisite for the identification of beneficial
 ownership, that basic information on companies is obtained and recorded by the company registry
