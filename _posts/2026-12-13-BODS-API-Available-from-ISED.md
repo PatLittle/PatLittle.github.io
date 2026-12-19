@@ -1,12 +1,35 @@
 # Another Win on Open Data to close out 2026 
-> Canada's National Data gets a new foundational asset with ***Standards Conforming, Internationally Interoperable, Thoughtfully Architected*** Corporate Beneficial Ownership Data
+> Canada's national corporate transparency gets a funadmental upgrade with ***Standards Conforming, Internationally Interoperable, Thoughtfully Architected*** Beneficial Ownership information added 
 
-- I happened to go to ISED's Corporations Canada API, but noticed a big update was available. 
-
+- I happened to go to ISED's Corporations Canada API, and noticed an important upgrade was released
 
 <img width="500" height="547" alt="image" src="https://github.com/user-attachments/assets/1a87fae0-db60-449a-9006-d8d267e71c69" />
 
--There is a significant release for the Corporation API, which provides endpoints for the `Individuals with significant control`, more commonly known as Beneficial Ownership internationally. 
+- The Corporation API now provides endpoints for the `Individuals with significant control`data, more commonly known as Beneficial Ownership internationally. 
+
+
+## Background 
+
+
+. Recommendation 24 requires countries to ensure, as a necessary prerequisite for the identification of beneficial
+ownership, that basic information on companies is obtained and recorded by the company registry
+23. This should include the following:
+i. the company name, proof of incorporation, legal form and status, the address
+of the registered office, basic regulating powers (for example, memorandum
+and articles of association), a list of directors a list of directors, and unique
+identifier such as a tax identification number or equivalent (where this
+exists)
+
+<img width="297" height="410" alt="image" src="https://github.com/user-attachments/assets/5d5fffa9-b2de-4dbb-acad-8b8a8956aadf" />
+
+Transparency and beneficial ownership (IO.5)
+Since its last mutual evaluation, Canada has considerably advanced its framework for beneficial ownership transparency.
+The country applies a multi-pronged approach to accessing BO information, enabling authorities to access it in a timely manner and supporting investigative needs.
+The assessment however finds that the overall effectiveness is impacted by uneven implementation across provinces and territories.
+
+
+Following the assessment, Canada received a roadmap of Key Recommended Actions to complete within three years.
+These include strengthening the effectiveness of risk-based supervision, including of DNFBPs, continuing to progress implementation of a pan-Canadian corporate beneficial ownership framework, prioritising investigation and prosecution of complex professional and standalone money laundering cases in line with the country’s risk profile, and expanding asset recovery.
 
 
 The API has options for a typical parameter API query, but also bulk data exports with 4 levels of granularity.  
@@ -34,17 +57,6 @@ I opened a colab notebook and told the Clanker:
   > 
   > ```
   > get 'https\://apigateway-passerelledapi.ised-isde.canada.ca/cc/api/v1/bulk/corporations/expanded/data' \\\
-  > -H 'Accept-Language: en-US,en;q=0.9,fr;q=0.8' \\\
-  > -H 'Cache-Control: no-cache' \\\
-  > -H 'Connection: keep-alive' \\\
-  > -H 'DNT: 1' \\\
-  > -H 'Origin: https\://api.ised-isde.canada.ca' \\\
-  > -H 'Pragma: no-cache' \\\
-  > -H 'Referer: https\://api.ised-isde.canada.ca/' \\\
-  > -H 'Sec-Fetch-Dest: empty' \\\
-  > -H 'Sec-Fetch-Mode: cors' \\\
-  > -H 'Sec-Fetch-Site: same-site' \\\
-  > -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36' \\\
   > -H 'accept: application/gzip' \\\
   > -H 'sec-ch-ua: "Chromium";v="158", "Not.A/Brand";v="24", "Google Chrome";v="158"' \\\
   > -H 'sec-ch-ua-mobile: ?0' \\\
@@ -67,8 +79,9 @@ This uses the 550K out of 1.3M grants records that have a comprehendable usable 
 
 <img width="1170" height="860" alt="image" src="https://github.com/user-attachments/assets/a5468f19-e212-4286-8190-c1e35d248400" />
 
-*There are also a lot of records with BN values that are populated with nuisance data.*   
-***Its an optional field..*** Better to leave it blank than store: 0 or 99999999, or xxxxxxxx, or worse 'not applicable' when it's in the registry - definintion of misinformation. 
+>[!warning]
+>*There are 1000s of Gs&Cs records where the Business Number field is populated with nuisance data.*   
+>For Data Stewards: Better to leave it blank than store: 0 or 99999999, or xxxxxxxx, or worse input 'not applicable' for a business with full records in the corporations Canada’s database - definintion of misinformation. 
 
 My challenge was pairing down the grants data to a few key fields and compressing it enough to have it embeddable in the html file, (I wanted this to be self contained and small enough for a single gist file.) 
 Something like 2.5G of grants and 500MB of BODS data - this wasn't an ideal good use case to have the data embedded in the markup.
@@ -117,25 +130,6 @@ This prompt was the input, with the previous work still loaded in the context.
 > it will be a 1 file gist using gisthost
 
 
-. Recommendation 24 requires countries to ensure, as a necessary prerequisite for the identification of beneficial
-ownership, that basic information on companies is obtained and recorded by the company registry
-23. This should include the following:
-i. the company name, proof of incorporation, legal form and status, the address
-of the registered office, basic regulating powers (for example, memorandum
-and articles of association), a list of directors a list of directors, and unique
-identifier such as a tax identification number or equivalent (where this
-exists)
-
-<img width="297" height="410" alt="image" src="https://github.com/user-attachments/assets/5d5fffa9-b2de-4dbb-acad-8b8a8956aadf" />
-
-Transparency and beneficial ownership (IO.5)
-Since its last mutual evaluation, Canada has considerably advanced its framework for beneficial ownership transparency.
-The country applies a multi-pronged approach to accessing BO information, enabling authorities to access it in a timely manner and supporting investigative needs.
-The assessment however finds that the overall effectiveness is impacted by uneven implementation across provinces and territories.
-
-
-Following the assessment, Canada received a roadmap of Key Recommended Actions to complete within three years.
-These include strengthening the effectiveness of risk-based supervision, including of DNFBPs, continuing to progress implementation of a pan-Canadian corporate beneficial ownership framework, prioritising investigation and prosecution of complex professional and standalone money laundering cases in line with the country’s risk profile, and expanding asset recovery.
 
 https://transparencyfabric.gleif.org/demo/
 <img width="1095" height="577" alt="image" src="https://github.com/user-attachments/assets/41a6bedf-2991-4b11-9e19-534b1e5ab4d3" />
