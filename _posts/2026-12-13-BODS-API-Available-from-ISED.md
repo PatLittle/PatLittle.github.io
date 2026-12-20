@@ -1,139 +1,202 @@
-# Another Win on Open Data to close out 2026 
-> Canada's national corporate transparency gets a funadmental upgrade with ***Standards Conforming, Internationally Interoperable, Thoughtfully Architected*** Beneficial Ownership information added 
+# Another Open Data Win to Close Out 2026
 
-- I happened to go to ISED's Corporations Canada API, and noticed an important upgrade was released
+> Canada’s national corporate transparency just got a fundamental upgrade with **standards-conforming, internationally interoperable, thoughtfully architected** Beneficial Ownership data.
+
+While exploring ISED’s Corporations Canada API recently, I noticed a major new release.
 
 <img width="500" height="547" alt="image" src="https://github.com/user-attachments/assets/1a87fae0-db60-449a-9006-d8d267e71c69" />
 
-- The Corporation API now provides endpoints for the `Individuals with significant control`data, more commonly known as Beneficial Ownership internationally. 
+The API now exposes endpoints for **Individuals with Significant Control (ISC)** data—more commonly known internationally as **Beneficial Ownership**.
 
+## Background
 
-## Background 
+Canada’s reputation as a destination for money laundering and safe haven for terrorist finance was becoming a reputational liabilty during the 2010s to early 2020s, and TD Bank’s \$3 Billion fine for AML failures might have been the ultimate apex of negaitve sentament, while actions were underway - the flash-to-bang time from announcement to affecting realworld behvouir change is certainly not immediate. for   \[   mark  for the negative  may  with growing  under growing scrutiny
 
+Internationally,FATF **Recommendation 24** requires countries to ensure that company registries obtain and record basic corporate information as a prerequisite for identifying beneficial ownership. That baseline includes:
 
-. Recommendation 24 requires countries to ensure, as a necessary prerequisite for the identification of beneficial
-ownership, that basic information on companies is obtained and recorded by the company registry
-23. This should include the following:
-i. the company name, proof of incorporation, legal form and status, the address
-of the registered office, basic regulating powers (for example, memorandum
-and articles of association), a list of directors a list of directors, and unique
-identifier such as a tax identification number or equivalent (where this
-exists)
+* Company name, proof of incorporation, legal form, and status
+
+* Registered office address and basic regulating powers (e.g., memorandum and articles of association)
+
+* List of directors
+
+* Unique identifier, such as a tax ID (where applicable)
+
+In 2016 Canada was placed under enchanced follow-up status, which took approximately 5 years to implement sufficient actions to return to ‘regular follow up status’. As the fall 2026 FATF Mutual Evaluation of Canada approached - the potetial to regress back to a highlevel of monitoring or even to see Canada listed on the ‘grey-list’ was discussed in the specialist industry publications. This was aggregavated by an unpredicable relationship the US, and commentary from former Pentagon officials such as Michael Rubin saying that Canada should be added to the Financial Action Task Force's 'grey list' - as the Geopolictial tensions with India and Canadian activists of Indian Heritage turned kentic. Delivering on the Techncial interoperailbity and access to the BODS data checks off a deliverable hanging over Canada’s FATF follow up action items.
 
 <img width="297" height="410" alt="image" src="https://github.com/user-attachments/assets/5d5fffa9-b2de-4dbb-acad-8b8a8956aadf" />
+2026 Report Summary:
 
-Transparency and beneficial ownership (IO.5)
-Since its last mutual evaluation, Canada has considerably advanced its framework for beneficial ownership transparency.
-The country applies a multi-pronged approach to accessing BO information, enabling authorities to access it in a timely manner and supporting investigative needs.
-The assessment however finds that the overall effectiveness is impacted by uneven implementation across provinces and territories.
+Since its last mutual evaluation, Canada has significantly advanced its beneficial ownership transparency framework, using a multi-pronged approach that gives authorities timely access to data for investigative needs. However, the assessment noted that overall effectiveness is still limited by uneven implementation across provinces and territories.
 
+Following that assessment, Canada received a three-year roadmap of key recommended actions, including:
 
-Following the assessment, Canada received a roadmap of Key Recommended Actions to complete within three years.
-These include strengthening the effectiveness of risk-based supervision, including of DNFBPs, continuing to progress implementation of a pan-Canadian corporate beneficial ownership framework, prioritising investigation and prosecution of complex professional and standalone money laundering cases in line with the country’s risk profile, and expanding asset recovery.
+* Strengthening risk-based supervision (including for DNFBPs)
 
+* Continuing to build out a pan-Canadian corporate beneficial ownership framework
 
-The API has options for a typical parameter API query, but also bulk data exports with 4 levels of granularity.  
+* Prioritizing the investigation and prosecution of complex, professional, and standalone money laundering cases
 
-> Dataset [String] :
->  1. `summary`: Basic corporate information.
->  1. `summary-history`: Basic corporate information including filings/history.
->  1. `expanded`: Basic information plus current directors and individuals of significant control (ISC).  
->  1. `expanded-history`: Expanded data including filings and historical directors/ISC.  
+* Expanding asset recovery
 
-This bulk mode is a appreciated option for efficiently integrating BODS information as an enrichment to another large dataset without hammering the endpoint with 100,000s of API calls.
+### How the API Works
 
-- The API requires registering for the ISED API Catalogue, then subscribe to the individual API, then create a api key for that service.
-- It's a simple fixed API key - easy   
+Alongside standard parameterized queries, the API offers **bulk data exports** across four levels of granularity:
 
-## Use Case 1: Grants 
+> `Dataset [String]`:
+>
+> 1. `summary` — Basic corporate information.
+>
+> 2. `summary-history` — Basic corporate information, including filings and history.
+>
+> 3. `expanded` — Basic information plus current directors and Individuals with Significant Control (ISC).
+>
+> 4. `expanded-history` — Expanded data, including filings and historical directors/ISC.
 
+Having a bulk mode is a huge win: it lets you enrich other large datasets with Beneficial Ownership Data Standard (BODS) information efficiently, without hammering the API with hundreds of thousands of individual requests.
 
-- The first thing I decided to try was looking the ownership behind corporations that received GC Grants. 
+Getting started is straightforward: register for the ISED API Catalogue, subscribe to the Corporations Canada API, and generate a simple, fixed API key.
 
-I opened a colab notebook and told the Clanker:
- 
-  
-  > * start with a new notebook
-  > 
-  > ```
-  > get 'https\://apigateway-passerelledapi.ised-isde.canada.ca/cc/api/v1/bulk/corporations/expanded/data' \\\
-  > -H 'accept: application/gzip' \\\
-  > -H 'sec-ch-ua: "Chromium";v="158", "Not.A/Brand";v="24", "Google Chrome";v="158"' \\\
-  > -H 'sec-ch-ua-mobile: ?0' \\\
-  > -H 'sec-ch-ua-platform: "Windows"' \\\
-  > -H 'user_key: xxxxxxxxxxxxxxxxxxxxx6f'
-  >```
-  > * then get [https://open.canada.ca/data/en/datastore/dump/1d15a62f-5656-49ad-8c88-f40ce689d831?format=json](https://open.canada.ca/data/en/datastore/dump/1d15a62f-5656-49ad-8c88-f40ce689d831?format=json)
-  >
-  > * create a jsonlines dataset with 1 line per grant (ref_number,owner_org) should be the composite unique ID per grant. Ammendments should be part of the record, (ref_number,amendment_number,owner_org) is the unique key per ammendment within a grant record. 
-  > 
-  > * Then keep only grants where atleast one ammendment has a valid recipient_business_number populated. trim anything after the first 9 integers i.e. 899226310RR0001 --> 899226310\
-  > * Then add the Federal Corporations Data as part of the record per valid recipient_business_number in the amendments of the grants. 
-  >
-  > * Then we will create 1 one html file webapp for gisthost, that has a Web UI to view each corporation mentioned and their grants they've received.
-  
+## Use Case 1: Tracking Federal Grants
+
+The first thing I wanted to test was tracing the ownership behind corporations that have received Government of Canada grants.
+
+I spun up a Google Colab notebook and prompted the built-in AI assistant ("the Clanker"):
+
+> * Start with a new notebook.
+>
+> * Fetch the bulk corporate data:
+>
+> ```
+> curl -X GET 'https://apigateway-passerelledapi.ised-isde.canada.ca/cc/api/v1/bulk/corporations/expanded/data' \
+>   -H 'accept: application/gzip' \
+>   -H 'sec-ch-ua: "Chromium";v="158", "Not.A/Brand";v="24", "Google Chrome";v="158"' \
+>   -H 'sec-ch-ua-mobile: ?0' \
+>   -H 'sec-ch-ua-platform: "Windows"' \
+>   -H 'user_key: xxxxxxxxxxxxxxxxxxxxx6f'
+> 
+> 
+> ```
+>
+> * Fetch the Open Canada Grants & Contributions dataset: `https://open.canada.ca/data/en/datastore/dump/1d15a62f-5656-49ad-8c88-f40ce689d831?format=json`
+>
+> * Create a JSON Lines (`.jsonl`) dataset with one line per grant, using `(ref_number, owner_org)` as the composite unique ID. Nest amendments inside the record using `(ref_number, amendment_number, owner_org)` as the unique key per amendment.
+>
+> * Keep only grants where at least one amendment has a valid `recipient_business_number`. Trim anything after the first 9 digits (e.g., `899226310RR0001` → `899226310`).
+>
+> * Join the Federal Corporations data to each valid `recipient_business_number`.
+>
+> * Generate a single-file HTML web app (for gisthost) with a UI to browse each corporation and the grants it has received.
+----------------
+
   <img width="1225" height="877" alt="image" src="https://github.com/user-attachments/assets/7fe0cbb9-d605-43ad-9f50-019417d1ff9b" />
-This uses the 550K out of 1.3M grants records that have a comprehendable usable value in the `recipient_business_number`. 
+This matched roughly **550,000 of the 1.3 million** grant records that actually contained a usable `recipient_business_number`.
 
-### After 2-3 interations we got the free Clanker built into Google Colab to build out a few features to explore the data
+### Iterating in Colab
+
+After 2–3 quick iterations, Google Colab’s free assistant built out a working set of interactive exploration features:
 
 <img width="1170" height="860" alt="image" src="https://github.com/user-attachments/assets/a5468f19-e212-4286-8190-c1e35d248400" />
 
->[!warning]
->*There are 1000s of Gs&Cs records where the Business Number field is populated with nuisance data.*   
->For Data Stewards: Better to leave it blank than store: 0 or 99999999, or xxxxxxxx, or worse input 'not applicable' for a business with full records in the corporations Canada’s database - definintion of misinformation. 
+> \[!WARNING\]
+> **Thousands of Gs&Cs records contain nuisance data in the Business Number field.**
+>
+> *Note for data stewards:* It is far better to leave a field blank than to fill it with `0`, `99999999`, `xxxxxxxx`, or `"not applicable"`—especially for companies that have full, active records in Corporations Canada’s database. That’s the textbook definition of misinformation.
 
-My challenge was pairing down the grants data to a few key fields and compressing it enough to have it embeddable in the html file, (I wanted this to be self contained and small enough for a single gist file.) 
-Something like 2.5G of grants and 500MB of BODS data - this wasn't an ideal good use case to have the data embedded in the markup.
+The main technical hurdle was paring down the dataset to a few essential fields and compressing it enough to embed directly inside a single HTML gist. With \~2.5 GB of grants data and \~500 MB of corporate data, embedding raw files in markup isn't exactly ideal.
 
-#### So Deliverable 1✅ - data is accessible 
+**Deliverable 1 ✅ — The data is accessible.**
 
-## But what about standards conforming?  
+## But Is It Standards-Conforming?
 
-The Beneficial Ownership Data Standard has a whole ecosystem of existing tooling and comptable applications.
+The **Beneficial Ownership Data Standard (BODS)** comes with a mature ecosystem of existing tooling and compatible applications.
 
-- We can use the review tool to test the data conformance
-[Data Review Tool](https://datareview.openownership.org/)
-With a quick tweak the `expanded` bulk data export is validated structurally.
-
-The data transform from the `expanded bulk format` to the BODs JSON is summarized to these mappings.
+Using Open Ownership’s [Data Review Tool](https://datareview.openownership.org/), we can test structural conformance. With just a minor tweak, the `expanded` bulk export passes structural validation. Here is a summary of the mappings from the `expanded` bulk format to BODS JSON:
 <img width="2092" height="1050" alt="image" src="https://github.com/user-attachments/assets/aa6336d2-75f6-4e8d-bc57-3189a46b9e97" />
 
 
-- From there we can leverage the [BODS data visualiser](https://www.openownership.org/en/publications/beneficial-ownership-visualisation-system/bods-data-visualiser/) to render the BODS JSON into standardized representation with comprehensive design patterns to predictably depict a variety of semantically rich relations between entities.   
-
+From there, we can plug the output directly into the [BODS Data Visualiser](https://www.openownership.org/en/publications/beneficial-ownership-visualisation-system/bods-data-visualiser/) to render standardized, semantically rich ownership diagrams:
 <img width="635" height="635" alt="bods (8)" src="https://github.com/user-attachments/assets/725b0d93-904a-4f64-b16d-562dbb9a8a11" />
 
-### BOVS Based Data Explorer 
 
-For this data exploration we used GPT6.2 SOL to output the app as a one-shot.   
-This prompt was the input, with the previous work still loaded in the context.  
-> The example looks good, now let's create a new 1file webapp that gets all the data from
+ ## Use Case 2 - Using the BODs tooing ecosystem to explore the data
+ ### Building a BOVS-Based Data Explorer
+
+For the second prototype, I used GPT-6.2 SOL to generate the entire app in a single shot, keeping the previous notebook context loaded:
+
+> The example looks good. Now create a new single-file web app that pulls all data from:
+>
+> ```
+> curl -X GET "https://apigateway-passerelledapi.ised-isde.canada.ca/cc/api/v1/bulk/corporations/expanded/data" \
+>   -H "accept: application/gzip" \
+>   -H "user_key: exxxxxxxxxxxxxxx6f"
 > 
-> curl -X GET "https\://apigateway-passerelledapi.ised-isde.canada.ca/cc/api/v1/bulk/corporations/expanded/data" \\\
-> -H "accept: application/gzip" \\\
-> -H "user_key: exxxxxxxxxxxxxxx6f"
+> 
+> ```
 >
-> - discard any corporations not created under the Canada Business Corporations Act (CBCA)
+> * Discard any corporations not created under the Canada Business Corporations Act (CBCA).
 >
-> then has a search where you can find a corporatation, or indiviudal with significant control. Then use the dedicated visualization library to display the relationship in the nice UI library.&#x20;
+> * Include a search interface for both corporations and Individuals with Significant Control, paired with the dedicated visualization library to display relationships.
 >
-> The diagrams should be able to show in **both an Owner or** **Entity** **Focus.** That is, they either:
+> * Support **both Entity Focus and Owner Focus** in the diagrams:
 >
-> - Focus on selected Entities (at the ends of Chains), then trace backwards all of their Interested Parties.
-> - Focus on selected Beneficial Owners (at the starts of Chains), and trace forwards all the Entities they are interested in.
+>   * **Entity Focus:** Start at the selected entity (end of the chain) and trace backward to all interested parties.
 >
-> on a dedicated page, explain the data model starting from the API data and how it is transformed to BODS JSON 0.4&#x20;
+>   * **Owner Focus:** Start at the selected beneficial owner (start of the chain) and trace forward to all entities they have an interest in.
 >
-> include the data embedded within the html, but stored in whatever format/compression/serialization is the best&#x20;
+> * Add a dedicated documentation page explaining the data model and how the raw API export is transformed into BODS JSON 0.4.
 >
-> it will be a 1 file gist using gisthost
+> * Embed the data directly inside the HTML using the most efficient compression/serialization format available, packaged as a single gist file for gisthost.
+
+--------------
+
+### Entity Focus (view the graph based on the Company)
+<img width="945" height="890" alt="image" src="https://github.com/user-attachments/assets/a3944662-0ac5-4e43-a29d-8f3f873bed56" />
+
+### Owner Focus (view the graph from an owner focus)
+
+<img width="985" height="885" alt="image" src="https://github.com/user-attachments/assets/4c974cea-49ef-45a2-bdb2-f3a047eafa2f" />
+
+### Output - Disposable Webapp
+
+The application created through this Exploratory Data Analysis process is a Static Snapshot in time as of 2026-12-12. 
+
+The self contained 1file webapp is available as a static site from [Federal Ownership Explorer](https://patlittle.github.io/assets/federal-ownership-explorer.html) for anyone to poke around with.
 
 
+This is an ephemeral artefact of the exploratory data analysis, a disposable 1 time use output - not something with enduring value. 
+<iframe
+  src="https://patlittle.github.io/assets/federal-ownership-explorer.html"
+  title="BODS embedded page"
+  width="600"
+  height="400"
+  loading="lazy"
+></iframe>
+ 
 
-https://transparencyfabric.gleif.org/demo/
+## Right on Time: Interoperability at Inception for the Debt Forgiveness Registry
+The timing of this release couldn't be better. Bill C-230 Received Royal Assent earlier this week and a 
+
+<img width="1042" height="640" alt="image" src="https://github.com/user-attachments/assets/b2742f7d-338d-409f-ac62-f9ccb2d74b9b" />
+
+
+With the **debt forgiveness registry** slated to be created, having live, bulk, BODS-conforming corporate data available right now creates a rare opportunity to build **interoperability at inception**.
+
+In government IT, data standards and cross-registry linking are too often treated as an expensive, brittle retrofit—resulting in the exact kind of nuisance data (`0`, `99999999`, `"not applicable"`) we just saw in the Grants & Contributions dataset. By designing the debt forgiveness registry to integrate directly with Corporations Canada’s ISC/BODS API from day one, teams can:
+
+* **Validate entities at the point of entry:** Anchor federal canadian corporate records to a verified 9-digit Business Number or CBCA identifier rather than free-text fields. (won’t be full coverage of entities, but a start) 
+
+* **Explore Reuse of existing open tooling:** Because the underlying corporate data already aligns with BODS 0.4, the new registry which inherits compatibility with the broader Open Ownership ecosystem would be a huge force multiplier for data users.
+
+Building the debt forgiveness registry on top of this newly released infrastructure isn't just cleaner engineering—it sets a new benchmark for how public registries in Canada should talk to each other from the very start.
+
+### Further Reading & Ecosystem Links
+
+* [GLEIF Transparency Fabric Demo](https://transparencyfabric.gleif.org/demo/)
 <img width="1095" height="577" alt="image" src="https://github.com/user-attachments/assets/41a6bedf-2991-4b11-9e19-534b1e5ab4d3" />
+Integrating GLIEF, Open Sanctions, Open Ownership (BODS) - this should help illustrate the direction of travel so data decision makers can paddle the canoe roughly in that direction.   
 
-https://www.gleif.org/en https://www.opensanctions.org/ https://www.openownership.org/en/ 
 
-https://datareview.openownership.org/
+[GLEIF-Global Legal Entity Identifier Foundation](https://www.gleif.org/en) |  [OpenSanctions](https://www.opensanctions.org/) | [Open Ownership](https://www.openownership.org/en/)
+
+* [BODS Data Review Tool](https://datareview.openownership.org/)
