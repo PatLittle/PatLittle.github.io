@@ -8,9 +8,9 @@ While exploring ISED’s Corporations Canada API recently, I noticed a major new
 
 The API now exposes endpoints for **Individuals with Significant Control (ISC)** data—more commonly known internationally as **Beneficial Ownership**.
 
-## Beneficial Ownership and FATF Background
+<details> <summary>## Beneficial Ownership and FATF Background </summary>
 
-<detials>
+
  
 <img width="297" height="410" alt="image" src="https://github.com/user-attachments/assets/5d5fffa9-b2de-4dbb-acad-8b8a8956aadf" />
   
@@ -25,7 +25,7 @@ Internationally, FATF **Recommendation 24** requires countries to ensure that co
 
 In 2016, Canada was placed under enhanced follow-up status, taking roughly five years to implement sufficient reforms to return to regular follow-up. As the fall 2026 FATF Mutual Evaluation of Canada approached, specialist industry publications discussed the risk of regressing to heightened monitoring—or even landing on the "grey list." That concern was aggravated by an unpredictable relationship with the U.S. and commentary from former Pentagon officials like Michael Rubin arguing that Canada should be grey-listed as geopolitical tensions with India and Canadian activists of Indian heritage turned kinetic. Delivering technical interoperability and public access to BODS data checks off a major deliverable hanging over Canada’s FATF follow-up action items.
 
-</details>
+
 
 
 **2026 Report Summary:**
@@ -38,6 +38,8 @@ Following that assessment, Canada received a three-year roadmap of key recommend
 - Continuing to build out a pan-Canadian corporate beneficial ownership framework
 - Prioritizing the investigation and prosecution of complex, professional, and standalone money laundering cases
 - Expanding asset recovery
+
+</details>
 
 ### How the API Works
 
