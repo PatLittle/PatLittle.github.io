@@ -95,15 +95,14 @@ After two or three quick iterations, Google Colab’s free assistant built out a
 
 <img width="1170" height="860" alt="image" src="https://github.com/user-attachments/assets/a5468f19-e212-4286-8190-c1e35d248400" />
 
-> [!WARNING]
-> **Thousands of Gs&Cs records contain nuisance data in the Business Number field.**
->
-> *Note for data stewards:* It is far better to leave a field blank than to fill it with `0`, `99999999`, `xxxxxxxx`, or `"not applicable"`—especially for companies that have full, active records in Corporations Canada’s database. That is the textbook definition of misinformation.
+🚨 **Thousands of Gs&Cs records contain nuisance data in the Business Number field.**
+ - *Note for data stewards:* It is far better to leave a field blank than to fill it with `0`, `99999999`, `xxxxxxxx`, or `"not applicable"`—especially for companies that have full, active records in Corporations Canada’s database. That is the textbook definition of misinformation.
+
 
 The main technical hurdle was paring down the dataset to a few essential fields and compressing it enough to embed directly inside a single HTML gist. With ~2.5 GB of grants data and ~500 MB of corporate data, embedding raw files in markup isn't ideal.
 
 **Deliverable 1 ✅ — The data is accessible.**
-
+------------------------------------------------
 ## But Is It Standards-Conforming?
 
 The **Beneficial Ownership Data Standard (BODS)** comes with a mature ecosystem of existing tooling and compatible applications.
@@ -138,7 +137,7 @@ For the second prototype, I used GPT-6.2 SOL to generate the entire app in a sin
 > * Add a dedicated documentation page explaining the data model and how the raw API export is transformed into BODS JSON 0.4.
 > * Embed the data directly inside the HTML using the most efficient compression/serialization format available, packaged as a single gist file for gisthost.
 
----
+----------
 
 ### Entity Focus (view the graph based on the company)
 
@@ -154,6 +153,7 @@ The application created through this exploratory data analysis is a static snaps
 
 This self-contained 1file-webapp is available as a static site from [Federal Ownership Explorer](https://patlittle.github.io/assets/federal-ownership-explorer.html) for anyone to explore. It is an ephemeral artefact of the exploratory process—a disposable, one-time-use output rather than something built for enduring value.
 
+### Federal Ownership Explorer Window
 <iframe
   src="https://patlittle.github.io/assets/federal-ownership-explorer.html"
   title="BODS embedded page"
