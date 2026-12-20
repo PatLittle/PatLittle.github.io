@@ -11,9 +11,9 @@ The API now exposes endpoints for **Individuals with Significant Control (ISC)**
 ## Beneficial Ownership and FATF Background
 
 <detials>
-  <summary>
-   IMG <img width="297" height="410" alt="image" src="https://github.com/user-attachments/assets/5d5fffa9-b2de-4dbb-acad-8b8a8956aadf" />
-  </summary>
+ 
+<img width="297" height="410" alt="image" src="https://github.com/user-attachments/assets/5d5fffa9-b2de-4dbb-acad-8b8a8956aadf" />
+  
 Canada’s reputation as a destination for money laundering and a safe haven for terrorist financing became a growing reputational liability during the 2010s and early 2020s, with TD Bank’s $3 billion fine for AML failures marking the apex of the `#SnowWashing` era. Well before the TD fine, reforms were already underway—but the flash-to-bang time from announcement to real-world behaviour change is rarely immediate.
 
 Internationally, FATF **Recommendation 24** requires countries to ensure that company registries obtain and record basic corporate information as a prerequisite for identifying beneficial ownership. That baseline includes:
