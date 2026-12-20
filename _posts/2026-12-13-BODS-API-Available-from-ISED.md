@@ -43,7 +43,8 @@ Following that assessment, Canada received a three-year roadmap of key recommend
 
 </details>
 
-### How the API Works
+
+## How the API Works
 
 Alongside standard parameterized queries, the API offers **bulk data exports** across four levels of granularity:
 
