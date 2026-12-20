@@ -10,7 +10,7 @@ The API now exposes endpoints for **Individuals with Significant Control (ISC)**
 
 ## Background
 
-Canada’s reputation as a destination for money laundering and safe haven for terrorist finance was becoming a reputational liabilty during the 2010s to early 2020s, and TD Bank’s \$3 Billion fine for AML failures might have been the ultimate apex of negaitve sentament, while actions were underway - the flash-to-bang time from announcement to affecting realworld behvouir change is certainly not immediate. for   \[   mark  for the negative  may  with growing  under growing scrutiny
+Canada’s reputation as a destination for money laundering and safe haven for terrorist finance was becoming a reputational liabilty during the 2010s to early 2020s, and TD Bank’s \$3 Billion fine for AML failures was probably the ultimate apex of the `#SnowWashing` era.  Well before the TD fine, actions were underway - the flash-to-bang time from announcement to affecting realworld behvouir change is certainly not immediate. for   \[   mark  for the negative  may  with growing  under growing scrutiny
 
 Internationally,FATF **Recommendation 24** requires countries to ensure that company registries obtain and record basic corporate information as a prerequisite for identifying beneficial ownership. That baseline includes:
 
@@ -98,7 +98,7 @@ After 2–3 quick iterations, Google Colab’s free assistant built out a workin
 
 <img width="1170" height="860" alt="image" src="https://github.com/user-attachments/assets/a5468f19-e212-4286-8190-c1e35d248400" />
 
-> \[!WARNING\]
+> [!WARNING]
 > **Thousands of Gs&Cs records contain nuisance data in the Business Number field.**
 >
 > *Note for data stewards:* It is far better to leave a field blank than to fill it with `0`, `99999999`, `xxxxxxxx`, or `"not applicable"`—especially for companies that have full, active records in Corporations Canada’s database. That’s the textbook definition of misinformation.
@@ -112,15 +112,16 @@ The main technical hurdle was paring down the dataset to a few essential fields 
 The **Beneficial Ownership Data Standard (BODS)** comes with a mature ecosystem of existing tooling and compatible applications.
 
 Using Open Ownership’s [Data Review Tool](https://datareview.openownership.org/), we can test structural conformance. With just a minor tweak, the `expanded` bulk export passes structural validation. Here is a summary of the mappings from the `expanded` bulk format to BODS JSON:
-<img width="2092" height="1050" alt="image" src="https://github.com/user-attachments/assets/aa6336d2-75f6-4e8d-bc57-3189a46b9e97" />
+<img width="1092" height="525" alt="image" src="https://github.com/user-attachments/assets/aa6336d2-75f6-4e8d-bc57-3189a46b9e97" />
 
 
 From there, we can plug the output directly into the [BODS Data Visualiser](https://www.openownership.org/en/publications/beneficial-ownership-visualisation-system/bods-data-visualiser/) to render standardized, semantically rich ownership diagrams:
 <img width="635" height="635" alt="bods (8)" src="https://github.com/user-attachments/assets/725b0d93-904a-4f64-b16d-562dbb9a8a11" />
 
 
- ## Use Case 2 - Using the BODs tooing ecosystem to explore the data
- ### Building a BOVS-Based Data Explorer
+## Use Case 2 - Using the BODs tooing ecosystem to explore the data
+
+### Building a BOVS-Based Data Explorer
 
 For the second prototype, I used GPT-6.2 SOL to generate the entire app in a single shot, keeping the previous notebook context loaded:
 
@@ -168,8 +169,8 @@ This is an ephemeral artefact of the exploratory data analysis, a disposable 1 t
 <iframe
   src="https://patlittle.github.io/assets/federal-ownership-explorer.html"
   title="BODS embedded page"
-  width="600"
-  height="400"
+  width="1600"
+  height="1200"
   loading="lazy"
 ></iframe>
  
