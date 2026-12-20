@@ -8,7 +8,9 @@ While exploring ISED’s Corporations Canada API recently, I noticed a major new
 
 The API now exposes endpoints for **Individuals with Significant Control (ISC)** data—more commonly known internationally as **Beneficial Ownership**.
 
-<details> <summary>## Beneficial Ownership and FATF Background </summary>
+## Beneficial Ownership and FATF Background 
+
+<details> <summary> Optional Background </summary>
 
 
  
