@@ -2,7 +2,7 @@
 
 > Canada’s national corporate transparency just got a fundamental upgrade with **standards-conforming, internationally interoperable, thoughtfully architected** Beneficial Ownership data.
 
-While exploring ISED’s Corporations Canada API recently, I noticed a major new release.
+While going in to use ISED’s Corporations Canada API recently, I noticed a major new release.
 
 <img width="500" height="547" alt="image" src="https://github.com/user-attachments/assets/1a87fae0-db60-449a-9006-d8d267e71c69" />
 
