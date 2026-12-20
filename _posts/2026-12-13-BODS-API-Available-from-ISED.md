@@ -187,3 +187,19 @@ Integrating GLEIF, OpenSanctions, and Open Ownership (BODS) illustrates the dire
 [GLEIF – Global Legal Entity Identifier Foundation](https://www.gleif.org/en) | [OpenSanctions](https://www.opensanctions.org/) | [Open Ownership](https://www.openownership.org/en/)
 
 - [BODS Data Review Tool](https://datareview.openownership.org/)
+
+## Digital Public Goods
+
+- Canada is a new member of the Digital Public Goods alliance, and so far after 6 months of membership Canada has not updated any action plan priorities CDS established.
+<img width="625" height="907" alt="image" src="https://github.com/user-attachments/assets/89867126-a0b4-41a6-82ec-25d982a245f4" />
+
+- BODS is one of a handful of interoperable Open Standards recommended by DPG that Digital pubic goods should conform to.  
+<img width="860" height="535" alt="image" src="https://github.com/user-attachments/assets/f56b1c79-7448-460f-b782-37be7c3ae48b" />
+
+- Along with other Open Data ecosystem standards, some of which Canada aligns to.
+<img width="642" height="731" alt="image" src="https://github.com/user-attachments/assets/4c8bde25-ac8d-49cd-b11d-7ab8b3be1173" />
+   - IATI: Finance, GAC, IDRC use to report international aid data, far better data architecture than what was GC Grants uses.
+   - EITI: NRCan devotes $10Ms to support countries to adopt.. Does Canada use it then? No way - we prefer artisanal home baked data standards to fit our eclectic taste.
+   - OCDS: In use for public procurement in 50+ Eurpoean states, Quebec, Montreal, Australia, Mexico, Brazil, Chile, Kenya, Nigreria, Uganda, Ukraine, etc., etc. What about Canada!? We did a pilot several years ago..
+   - 360giving: Not used outside of the UK, however similar to Gc&Cs - candidate for extending with a Canadian Application Profile  
+
