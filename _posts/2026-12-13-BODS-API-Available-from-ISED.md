@@ -57,7 +57,7 @@ Alongside standard parameterized queries, the API offers **bulk data exports** a
 
 Having a bulk mode is a huge win: it lets you enrich other large datasets with Beneficial Ownership Data Standard (BODS) information efficiently, without hammering the API with hundreds of thousands of individual requests.
 
-Getting started is straightforward: register for the ISED API Catalogue, subscribe to the Corporations Canada API, and generate a simple, fixed API key.
+Getting started is straightforward: register for the [ISED API Catalogue](https://api.ised-isde.canada.ca/en), subscribe to the Corporations Canada API, and generate a simple, fixed API key.
 
 ## Use Case 1: Tracking Federal Grants
 
